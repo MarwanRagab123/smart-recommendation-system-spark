@@ -1,0 +1,18 @@
+spark:
+  app_name: "SmartRecommendationSystem"
+  master: "local[*]"
+
+data:
+  ratings_path: "data/ratings.csv"
+  movies_path: "data/movies.csv"
+
+als:
+  rank: 10
+  max_iter: 15
+  reg_param: 0.1
+  cold_start_strategy: "drop"
+  train_ratio: 0.8
+  seed: 42
+
+output:
+  top_n_recommendations: 10
