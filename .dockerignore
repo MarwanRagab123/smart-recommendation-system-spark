@@ -1,0 +1,44 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Git
+.git/
+.gitignore
+
+# IDE / editor
+.gemini/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Data files — these are large and should be mounted as a volume at runtime
+data/
+
+# Spark local temp directories
+derby.log
+metastore_db/
+spark-warehouse/
+
+# Egg info
+*.egg-info/
+dist/
+build/
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db

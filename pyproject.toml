@@ -1,12 +1,16 @@
 [project]
 name = "smart-recommendation-system"
 version = "0.1.0"
-description = "Movie recommendation system using Apache Spark MLlib (ALS)"
+description = "Movie recommendation system using Apache Spark MLlib (ALS) with a Flask web UI"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "pyspark==3.5.1",
     "pyyaml>=6.0.1",
+    "flask>=3.0.3",
+    "gunicorn>=21.2.0",
+    "pytest>=9.1.1",
+    "numpy>=2.2.6",
 ]
 
 [project.optional-dependencies]

@@ -1,14 +1,19 @@
 spark:
   app_name: "SmartRecommendationSystem"
-  master: "local[*]"
+  master: "local[2]"        # limit parallelism to reduce JVM memory pressure
+  driver_memory: "2g"
 
 data:
-  ratings_path: "data/ratings.csv"
-  movies_path: "data/movies.csv"
+  ratings_path: "data/rating.csv"
+  movies_path: "data/movie.csv"
+  # Sample fraction for ALS training (1.0 = full dataset, 0.2 = 20%)
+  # Use < 1.0 if you hit OOM during training. 20% (~5M ratings) gives good results.
+  als_sample_fraction: 0.2
+  als_sample_seed: 42
 
 als:
   rank: 10
-  max_iter: 15
+  max_iter: 10
   reg_param: 0.1
   cold_start_strategy: "drop"
   train_ratio: 0.8
@@ -16,3 +21,9 @@ als:
 
 output:
   top_n_recommendations: 10
+  model_path: "models/als_model"
+
+flask:
+  host: "0.0.0.0"
+  port: 5000
+  debug: false

@@ -1,0 +1,21 @@
+services:
+  cineai:
+    build: .
+    image: cineai:latest
+    container_name: cineai-app
+    ports:
+      - "5000:5000"
+    volumes:
+      # Mount data and model directories from host
+      - ./data:/app/data:ro          # read-only: data never changes at runtime
+      - ./models:/app/models         # read-write: models/als_model lives here
+    environment:
+      - PYTHONUNBUFFERED=1
+      - SPARK_LOCAL_IP=127.0.0.1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 120s            # give Spark time to initialize
